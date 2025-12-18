@@ -1,0 +1,45 @@
+﻿@model IEnumerable<EprojectWebApplication.Models.mdl_aboutus>
+
+@{
+    ViewBag.Title = "AboutUsIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="my-2 form-floating align-items-center">About us </h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create", null, new { @class = "btn-gradient-primary" })
+</p>
+<table id="recent-orders" class="table table-hover table-xl mb-0 ">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+
+
+    @foreach (var item in TempData["C"] as List<EprojectWebApplication.Models.mdl_aboutus>)
+    {
+        <tbody>
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "AboutUsEdit", new { id = item.id }, new { @class = "btn btn-primary btn-sm" }) |
+                    @Html.ActionLink("Delete", "AboutUsDelete", new { id = item.id }, new { @class = "btn btn-primary btn-sm" })
+                </td>
+            </tr>
+        </tbody>
+    }
+
+</table>

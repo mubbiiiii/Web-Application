@@ -1,0 +1,93 @@
+﻿@model EprojectWebApplication.Models.mdl_PrivateSeller
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html class="kurkure1">
+<head>
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="~/Content/Fornt_assets/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="~/Content/Fornt_assets/css/style.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width" />
+  
+    <title>PrivateSellerSignup</title>
+</head>
+<body class="kurkure">
+    <script src="~/Content/Fornt_assets/js/main.js"></script>
+    @using (Html.BeginForm("PrivateSellerSignup", " PrivateSeller", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+
+        <div class="form-body">
+            <div class="row">
+                <div class="form-holder">
+                    <div class="form-content">
+                        <div class="form-items">
+                            <h3>Private Seller Signup</h3>
+                            <p>Fill in the data below.</p>
+                            <form class="requires-validation" novalidate>
+
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control", placeholder = " Name" } })
+                                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", placeholder = "E-mail" } })
+                                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="col-md-12">
+
+
+                                    @Html.EditorFor(model => model.Contact, new { htmlAttributes = new { @class = "form-control", placeholder = "contact" } })
+                                    @Html.ValidationMessageFor(model => model.Contact, "", new { @class = "text-danger" })
+                                </div>
+
+
+
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", placeholder = "Password " } })
+                                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                                </div>
+
+
+
+                                <div class=" col-md-12">
+                                    <label class="custom-file-upload ">
+                                        <input type="file" id="file" name="file" class="input1">
+                                        Upload-image
+                                    </label>
+
+
+                                </div>
+
+
+
+
+
+                                <div class="form-button mt-3">
+                                    <button id="submit" type="submit" class="btn btn-primary1">Sign Up </button>
+                                </div>
+                            
+                                <div class=" mt-3 " >If u have already  account please 
+                                    @Html.ActionLink("Login", "PrivateSellerlogin")
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+
+    
+</body>
+</html>

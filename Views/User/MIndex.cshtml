@@ -1,0 +1,76 @@
+﻿@model EprojectWebApplication.Models.MortgageModel
+
+@{
+    ViewBag.Title = "MIndex";
+    Layout = "~/Views/Shared/_Layout_Index.cshtml";
+}
+
+<h2>Mortgage Calculator</h2>
+
+@using (Html.BeginForm("Calculate", "Mortgage", FormMethod.Post))
+{
+    <div>
+        <label for="LoanAmount">Loan Amount ($):</label>
+        @Html.TextBoxFor(model => model.LoanAmount, new { @class = "form-control", id = "LoanAmount" })
+    </div>
+    <div>
+        <label for="InterestRate">Interest Rate (%):</label>
+        @Html.TextBoxFor(model => model.InterestRate, new { @class = "form-control", id = "InterestRate" })
+    </div>
+    <div>
+        <label for="LoanTermYears">Loan Term (Years):</label>
+        @Html.TextBoxFor(model => model.LoanTermYears, new { @class = "form-control", id = "LoanTermYears" })
+    </div>
+    <div>
+        <input type="submit" value="Calculate" class="btn btn-primary" />
+    </div>
+}
+
+<div class="mt-4">
+    <h3 id="MonthlyPaymentDisplay">
+        @if (Model.MonthlyPayment > 0)
+        {
+            @($"Monthly Payment: PKR: {Model.MonthlyPayment.ToString("F2")}")
+        }
+        else
+        {
+            @("Monthly Payment: PKR: 0.00")
+        }
+    </h3>
+</div>
+
+    <script type="text/javascript">// Function to calculate monthly mortgage payment
+        function calculateMortgage() {
+            var loanAmount = parseFloat(document.getElementById("LoanAmount").value);
+            var interestRate = parseFloat(document.getElementById("InterestRate").value);
+            var loanTermYears = parseInt(document.getElementById("LoanTermYears").value);
+
+            if (isNaN(loanAmount) || isNaN(interestRate) || isNaN(loanTermYears) || loanAmount <= 0 || interestRate <= 0 || loanTermYears <= 0) {
+                document.getElementById("MonthlyPaymentDisplay").innerText = "Monthly Payment: $0.00";
+                return;
+            }
+
+            // Monthly interest rate (annual rate / 12)
+            var monthlyInterestRate = (interestRate / 100) / 12;
+            var totalPayments = loanTermYears * 12;
+
+            // Mortgage formula calculation
+            var monthlyPayment;
+            if (monthlyInterestRate > 0) {
+                monthlyPayment = loanAmount * monthlyInterestRate /
+                    (1 - Math.pow(1 + monthlyInterestRate, -totalPayments));
+            } else {
+                monthlyPayment = loanAmount / totalPayments;
+            }
+
+            // Display the result
+            document.getElementById("MonthlyPaymentDisplay").innerText = "Monthly Payment: $" + monthlyPayment.toFixed(2);
+        }
+
+        // Add event listeners to recalculate the mortgage when any input changes
+        document.getElementById("LoanAmount").addEventListener("input", calculateMortgage);
+        document.getElementById("InterestRate").addEventListener("input", calculateMortgage);
+        document.getElementById("LoanTermYears").addEventListener("input", calculateMortgage);
+
+        // Call the function once to calculate the initial value
+        calculateMortgage();</script>

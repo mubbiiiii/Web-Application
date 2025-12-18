@@ -1,0 +1,71 @@
+﻿@model EprojectWebApplication.Models.mdl_PrivateSeller
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html class="kurkure">
+<head>
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="~/Content/Fornt_assets/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="~/Content/Fornt_assets/css/style.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width" />
+
+  
+    <meta name="viewport" content="width=device-width" />
+    <title>PrivateSellerlogin</title>
+</head>
+<body class="kurkure">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-body">
+            <div class="row">
+                <div class="form-holder">
+                    <div class="form-content">
+                        <div class="form-items">
+                            <h3>Login</h3>
+                         
+                            <form class="requires-validation" novalidate>
+
+                              
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", placeholder = "E-mail" } })
+                                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                </div>
+
+
+
+
+                                <div class="col-md-12">
+                                    @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", placeholder = "Password " } })
+                                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                                </div>
+
+
+
+
+
+
+
+                                <div class="form-button mt-3">
+                                    <button id="submit" type="submit" class="btn btn-primary1">Register</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+</body>
+</html>

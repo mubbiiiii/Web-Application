@@ -1,0 +1,44 @@
+﻿@model IEnumerable<EprojectWebApplication.Models.mdl_FAQ>
+
+@{
+    ViewBag.Title = "IndexFAQ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="my-2">FAQ</h2>
+
+<p>
+    @Html.ActionLink("Add FAQ", "Create", null, new { @class = "btn-gradient-primary" })
+</p>
+<table id="recent-orders" class="table table-hover table-xl mb-0">
+    <thead class="">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Question   )
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Answer)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+
+    @foreach (var item in ViewData["B"] as List<EprojectWebApplication.Models.mdl_FAQ>)
+    {
+        <tbody>
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Question)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Answer)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "FAQSEdit", new { id = item.id }, new { @class = "btn btn-primary " }) |
+                    @Html.ActionLink("Delete", "FAQSDelete", new { id = item.id }, new { @class = "btn btn-primary " })
+                </td>
+            </tr>
+        </tbody>
+    }
+
+</table>

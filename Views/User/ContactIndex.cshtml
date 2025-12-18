@@ -1,0 +1,58 @@
+﻿@model IEnumerable<EprojectWebApplication.Models.testcontact>
+
+@{
+    ViewBag.Title = "ContactIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="my-3 ">Contact</h2>
+ 
+<p>
+    @Html.ActionLink("Contact", "Create", null, new { @class = "btn-gradient-primary" })
+</p>
+<table id="recent-orders" class="table table-hover table-xl mb-2 ">
+    <thead  >
+        <tr >
+            <th>
+                @Html.DisplayNameFor(model => model.name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Subject)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Message)
+            </th>
+            <th> 
+            Action</th>
+        </tr>
+    </thead>
+
+    @foreach (var item in TempData["A"] as List<EprojectWebApplication.Models.testcontact>)
+    {
+
+        <tbody class="">
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Subject)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Message)
+                </td>
+                <td>
+
+                    @Html.ActionLink("Delete", "contactDelete", new { id = item.id }, new { @class = "btn btn-primary " })
+                </td>
+            </tr>
+        </tbody>
+    }
+
+</table>

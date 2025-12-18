@@ -1,0 +1,110 @@
+﻿@model IEnumerable<EprojectWebApplication.Models.mdl_postadd>
+
+@{
+    ViewBag.Title = "AddsIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="" style="overflow:scroll; height:700px; ">
+
+    <h2 class="my-2 ">Post Listing</h2>
+
+    <p class="">
+        @Html.ActionLink("Add Post", "Adds" ,null, new { @class = "btn-gradient-primary" })
+    </p>
+    <table id="recent-orders" class="table table-hover table-xl mb-0">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Title)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Price)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Contact)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Location)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Description)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Category)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Image)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Bedroom)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Bathroom)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Sqft)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UploadedBy)
+                </th>
+                <th>
+
+                    Action
+                </th>
+            </tr>
+        </thead>
+
+        @foreach (var item in TempData["A"] as List<EprojectWebApplication.Models.mdl_postadd>)
+        {
+            <tbody>
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Price)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Contact)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Location)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Category)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Bathroom)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Bedroom)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Sqft)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.UploadedBy)
+                    </td>
+
+                    <td>
+                        <img src="../../image/@(item.Price).jpeg" height="60" width="60" />
+                    </td>
+                    <td>
+                        @Html.ActionLink("E d i t", "AddsEdit", new { id = item.id  }, new { @class = "btn btn-primary btn-sm " }) 
+
+                        @Html.ActionLink("Delete", "AddsDelete", new { id = item.id }, new { @class = "btn btn-primary btn-sm mt-sm-1 " } )
+                    </td>
+                </tr>
+            </tbody>
+        }
+
+    </table>
+    </div>

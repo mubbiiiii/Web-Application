@@ -1,0 +1,102 @@
+﻿@model EprojectWebApplication.Models.CombinedViewModel
+
+@{
+    ViewBag.Title = "Proper_list_details";
+    Layout = "~/Views/Shared/_Layout_Index.cshtml";
+}
+
+<h2>Proper_list_details</h2>
+
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                <div class="about-img position-relative overflow-hidden p-5 pe-0">
+                    <img class="img-fluid w-100" src="~/Content/Fornt_assets/img/about.jpg">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+
+                <h1 class="mb-4">@Model.PostAddModel.Title</h1>
+
+                <p class="mb-4">@Model.PostAddModel.Category</p>
+                <p class="mb-4">@Model.PostAddModel.Contact</p>
+                <p class="mb-4">@Model.PostAddModel.Description</p>
+                <p class="mb-4">@Model.PostAddModel.Price</p>
+                <p class="mb-4">@Model.PostAddModel.Location</p>
+                <p class="mb-4">@Model.PostAddModel.Bathroom</p>
+                <p class="mb-4">@Model.PostAddModel.Bedroom</p>
+                <p class="mb-4">@Model.PostAddModel.Sqft</p>
+
+                @* Form for Mortgage Calculation *@
+                @using (Html.BeginForm("Calculate", "Mortgage", FormMethod.Post))
+                {
+                    <div>
+                        <label for="LoanAmount">Loan Amount ($):</label>
+                        @Html.TextBoxFor(model => Model.PostAddModel.Price, new { @class = "form-control", id = "LoanAmount", value = Model.PostAddModel.Price })
+                    </div>
+                    <div>
+                        <label for="InterestRate">Interest Rate (%):</label>
+                        @Html.TextBoxFor(model => model.MortgageModel.InterestRate, new { @class = "form-control", id = "InterestRate" })
+                    </div>
+                    <div>
+                        <label for="LoanTermYears">Loan Term (Years):</label>
+                        @Html.TextBoxFor(model => model.MortgageModel.LoanTermYears, new { @class = "form-control", id = "LoanTermYears" })
+                    </div>
+                  
+                }
+
+                <div class="mt-4">
+                    <h3 id="MonthlyPaymentDisplay">
+                        @if (Model.MortgageModel.MonthlyPayment > 0)
+                        {
+                            @($"Monthly Payment: PKR: {Model.MortgageModel.MonthlyPayment.ToString("F2")}")
+                        }
+                        else
+                        {
+                            @("Monthly Payment: PKR: 0.00")
+                        }
+                    </h3>
+                </div>
+
+                <script type="text/javascript">
+                    // JavaScript to dynamically calculate the monthly mortgage payment
+                    function calculateMortgage() {
+                        var loanAmount = parseFloat(document.getElementById("LoanAmount").value);
+                        var interestRate = parseFloat(document.getElementById("InterestRate").value);
+                        var loanTermYears = parseInt(document.getElementById("LoanTermYears").value);
+
+                        if (isNaN(loanAmount) || isNaN(interestRate) || isNaN(loanTermYears) || loanAmount <= 0 || interestRate <= 0 || loanTermYears <= 0) {
+                            document.getElementById("MonthlyPaymentDisplay").innerText = "Monthly Payment: $0.00";
+                            return;
+                        }
+
+                        // Monthly interest rate (annual rate / 12)
+                        var monthlyInterestRate = (interestRate / 100) / 12;
+                        var totalPayments = loanTermYears * 12;
+
+                        // Mortgage formula calculation
+                        var monthlyPayment;
+                        if (monthlyInterestRate > 0) {
+                            monthlyPayment = loanAmount * monthlyInterestRate /
+                                (1 - Math.pow(1 + monthlyInterestRate, -totalPayments));
+                        } else {
+                            monthlyPayment = loanAmount / totalPayments;
+                        }
+
+                        // Display the result
+                        document.getElementById("MonthlyPaymentDisplay").innerText = "Monthly Payment: PKR: " + monthlyPayment.toFixed(2);
+                    }
+
+                    // Add event listeners to recalculate the mortgage when any input changes
+                    document.getElementById("LoanAmount").addEventListener("input", calculateMortgage);
+                    document.getElementById("InterestRate").addEventListener("input", calculateMortgage);
+                    document.getElementById("LoanTermYears").addEventListener("input", calculateMortgage);
+
+                    // Call the function once to calculate the initial value
+                    calculateMortgage();
+                </script>
+            </div>
+        </div>
+    </div>
+</div>

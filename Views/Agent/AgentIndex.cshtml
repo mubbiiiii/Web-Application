@@ -1,0 +1,87 @@
+﻿@model IEnumerable<EprojectWebApplication.Models.Agentsignup>
+@{
+    ViewBag.Title = "AgentIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+    <h2 class="my-2">Agents</h2>
+
+    <p >
+        @Html.ActionLink("Add Agents", "Create", null, new { @class = "btn-gradient-primary btn-sm" })
+    </p>
+
+    <table id="recent-orders" class="table table-hover table-xl mb-0">
+        <thead >
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Email)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Contact)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Password)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.image)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    Action
+                </th>
+            </tr>
+        </thead>
+        @foreach (var item in TempData["A"] as List<EprojectWebApplication.Models.Agentsignup>)
+        {
+            <tbody style="font-size:15px;">
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Email)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Contact)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Password)
+                    </td>
+                    <td>
+                        <img src="../../image/@(item.Email).jpeg" height="60" width="60" />
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "AgentEdit", new { id = item.id }, new { @class = "btn btn-primary btn-sm" }) |
+
+
+                        @Html.ActionLink("Delete", "AgentDelete", new { id = item.id }, new { @class = "btn btn-primary btn-sm" }) |
+
+                        @{
+                            if (item.Status == "active")
+                            {
+                                @Html.ActionLink("Unapproved", "Unapprove_Smart", new { id = item.id }, new { @class = "btn btn-primary btn-sm" }) 
+                            }
+                            else
+                            {
+                                @Html.ActionLink("Approved", "Approve_Smart", new { id = item.id }, new { @class = "btn btn-primary btn-sm" }) 
+                            }
+                        }
+
+                    </td>
+                </tr>
+
+            </tbody>
+        }
+
+    </table>
+
+ 
